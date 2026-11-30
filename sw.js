@@ -1,4 +1,4 @@
-const CACHE = "sky-tonight-v20261130b";
+const CACHE = "sky-tonight-v20261130c";
 const CACHE_PREFIX = "sky-tonight-"; // only ever touch this app's own caches
 
 function scopePath() {
