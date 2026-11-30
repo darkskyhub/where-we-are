@@ -1,4 +1,10 @@
-const CACHE = "sky-tonight-v20260930";
+const CACHE = "sky-tonight-v20261130a";
+const CACHE_PREFIX = "sky-tonight-"; // only ever touch this app's own caches
+
+function scopePath() {
+  const p = new URL(self.registration.scope).pathname;
+  return p.endsWith("/") ? p : `${p}/`;
+}
 
 async function precache(cache) {
   let list = [];
@@ -34,7 +40,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE)
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -47,6 +53,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (!url.pathname.startsWith(scopePath())) return; // never touch another app's paths
 
   event.respondWith(
     (async () => {
