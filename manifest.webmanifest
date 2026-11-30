@@ -1,28 +1,41 @@
 {
   "name": "Sky tonight",
   "short_name": "Tonight",
+  "id": "/where-we-are/",
+  "start_url": "/where-we-are/",
+  "scope": "/where-we-are/",
   "description": "Where Earth sits in the galaxy tonight, from Coonabarabran.",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#070b14",
   "theme_color": "#070b14",
+  "lang": "en-AU",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/where-we-are/pwa-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/where-we-are/pwa-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-180.png",
+      "src": "/where-we-are/pwa-icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/where-we-are/pwa-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/where-we-are/icon-180.png",
       "sizes": "180x180",
       "type": "image/png"
     }
